@@ -1,14 +1,13 @@
-
 export default function Spinner() {
     return (
-        <div
-            className="m-12 w-16 h-16 rounded-full bg-[radial-gradient(farthest-side,var(--color-brand-600)_94%,transparent)_top/10px_10px_no-repeat,conic-gradient(transparent_30%,var(--color-brand-600))] animate-spin"
-            style={{
-                WebkitMask:
-                    'radial-gradient(farthest-side, transparent calc(100% - 10px), #000 0)',
-                animationDuration: '1.5s',
-                animationTimingFunction: 'linear',
-            }}
-        ></div>
+        <div className="min-h-screen desk-bg flex flex-col items-center justify-center gap-4">
+            <div className="relative w-12 h-12">
+                <div
+                    className="absolute inset-0 rounded-full border-4 border-cover/20 border-t-accent animate-spin"
+                    style={{ animationDuration: "0.9s" }}
+                />
+            </div>
+            <p className="font-hand text-xl text-white/50">Opening notebook…</p>
+        </div>
     );
 }

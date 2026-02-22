@@ -1,25 +1,25 @@
-import { cloneElement, createContext, useContext, useEffect, useRef, useState } from "react";
+import { cloneElement, createContext, useContext, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { HiXMark } from 'react-icons/hi2'
 import useOutsideClick from "../hooks/useOutsideClick";
 
 const ModalContext = createContext();
-function Modal({ children }){
-    const [ openName, setOpenName ] = useState('');
 
-    const close = () => setOpenName('');
-    const open = setOpenName;
+function Modal({ children }) {
+    const [openName, setOpenName] = useState("");
+    const value = useMemo(() => ({
+        openName,
+        close: () => setOpenName(""),
+        open: setOpenName,
+    }), [openName]);
 
-    return <ModalContext.Provider value={{ openName, close, open}}>
-        {children}
-    </ModalContext.Provider>
+    return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>;
 }
 
-function Open({ children, opens: opensWindowName }){
+function Open({ children, opens }) {
     const { open } = useContext(ModalContext);
-
-    return cloneElement(children, {onClick: () => open(opensWindowName)});
+    return cloneElement(children, { onClick: () => open(opens) });
 }
+
 function Window({ children, name }) {
     const { openName, close } = useContext(ModalContext);
     const ref = useOutsideClick(close);
@@ -27,20 +27,36 @@ function Window({ children, name }) {
     if (name !== openName) return null;
 
     return createPortal(
-        <div className="fixed inset-0 flex justify-center items-center bg-[rgba(0,0,0,0.5)] backdrop-blur-[4px] z-[1000] transition-all duration-500">
-            <div
-                ref={ref}
-                className="relative w-full max-w-lg mx-auto bg-slate-900 rounded-lg shadow-lg p-8 transition-all duration-500"
-            >
-                <button
-                    onClick={close}
-                    className="absolute top-3 right-3 bg-none border-none p-1 rounded-sm transition-all duration-200 hover:bg-slate-600"
+        <div
+            className="fixed inset-0 z-[1000] flex items-center justify-center"
+            style={{ background: "rgba(10,5,2,0.72)", backdropFilter: "blur(6px)" }}
+        >
+            <div ref={ref} className="nb-open w-full max-w-sm mx-4">
+                {/* Mini notebook modal */}
+                <div className="nb-cover rounded-t-xl px-5 py-3 flex items-center gap-2 relative z-10">
+                    <span className="text-lg select-none">📓</span>
+                    <span className="font-hand font-bold text-lg text-white">NoteTask</span>
+                </div>
+                <div className="nb-rings" style={{ height: "22px" }}>
+                    {Array.from({ length: 14 }).map((_, i) => (
+                        <div key={i} className="nb-ring" style={{ width: "14px", height: "14px" }} />
+                    ))}
+                </div>
+                <div
+                    className="nb-paper relative"
+                    style={{ borderRadius: "0 0 12px 12px", padding: "28px 28px 36px" }}
                 >
-                    <svg className="w-5 h-5 text-xl text-gray-500">
-                        <HiXMark />
-                    </svg>
-                </button>
-                {cloneElement(children, { onCloseModal: close })}
+                    <div style={{ paddingLeft: "24px" }}>
+                        <button
+                            onClick={close}
+                            className="absolute top-3 right-3 text-inkFaint hover:text-danger transition-colors text-lg leading-none"
+                            aria-label="Close"
+                        >
+                            ✕
+                        </button>
+                        {cloneElement(children, { onCloseModal: close })}
+                    </div>
+                </div>
             </div>
         </div>,
         document.body

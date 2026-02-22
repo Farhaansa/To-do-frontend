@@ -1,23 +1,25 @@
-import { useMoveBack } from "../hooks/useMoveBack";
-import Heading from "../ui/Heading";
+import { useNavigate } from "react-router-dom";
 
 export default function PageNotFound() {
-  const moveBack = useMoveBack();
-
+  const navigate = useNavigate();
   return (
-    <main className="h-screen bg-gray-50 flex items-center justify-center p-4 sm:p-8 md:p-12">
-      <div className="bg-white border border-gray-100 rounded-md p-6 sm:p-8 md:p-12 flex-1 max-w-lg sm:max-w-2xl md:max-w-4xl text-center">
-        <Heading as="h1" className="text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 md:mb-8">
-          The page you are looking for could not be found 😢
-        </Heading>
-        <button
-          onClick={moveBack}
-          className="text-base sm:text-lg md:text-xl font-medium text-gray-700 hover:text-gray-900 transition-colors duration-300"
-        >
-          &larr; Go back
-        </button>
+    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 gap-4">
+      <div
+        className="text-7xl sm:text-8xl select-none"
+        style={{ filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.4))" }}
+      >
+        🔍
       </div>
-    </main>
+      <h1 className="font-hand font-bold text-white" style={{ fontSize: "clamp(3rem,10vw,6rem)" }}>
+        404
+      </h1>
+      <p className="font-hand text-2xl text-white/50">This page isn&apos;t in the notebook…</p>
+      <button
+        onClick={() => navigate("/")}
+        className="btn-accent mt-2 px-7 py-3 rounded-2xl text-base"
+      >
+        ← Go Home
+      </button>
+    </div>
   );
 }
-

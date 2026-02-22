@@ -9,66 +9,45 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './features/Authentication/AuthProvider'
 import PrivateRoute from './features/Authentication/PrivateRoute'
 function App() {
- 
+
 
   return (
     <>
       <AuthProvider>
-                <BrowserRouter>
-                    <Routes>
-                        <Route element={<PrivateRoute element={<AppLayout />} />}>
-                            <Route path="/" element={<Home />} />
-                            <Route path="/todos" element={<Todo />} />
-                        </Route>
-                        <Route path="/login" element={<Login />} />
-                        <Route path="/signup" element={<SignUp />} />
-                        <Route path="*" element={<PageNotFound />} />
-                    </Routes>
-                </BrowserRouter>
-            </AuthProvider>
-            <Toaster
-      position='top-center'
-      gutter={12}
-      containerStyle={{
-        margin: '8px',
-        maxWidth: '100%', // Ensure container does not overflow
-        padding: '0 8px', // Adjust padding for small screens
-      }}
-      toastOptions={{
-        success: {
-          duration: 3000,
+        <BrowserRouter>
+          <Routes>
+            <Route element={<PrivateRoute element={<AppLayout />} />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/todos" element={<Todo />} />
+            </Route>
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="*" element={<PageNotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+      <Toaster
+        position='top-center'
+        gutter={10}
+        toastOptions={{
+          duration: 3500,
           style: {
-            backgroundColor: '#4CAF50',  // Green color for success
-            color: '#FFFFFF',            // White text
-            fontSize: '16px',            // Font size
-            padding: '12px 16px',        // Padding for smaller screens
+            fontFamily: "'Caveat', cursive",
+            fontSize: '18px',
+            background: '#fdfaf4',
+            color: '#1a1a2e',
+            border: '1px solid #b8cce4',
+            borderRadius: '8px',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+            padding: '10px 16px',
           },
-        },
-        error: {
-          duration: 4000,
-          style: {
-            backgroundColor: '#F44336',  // Red color for error
-            color: '#FFFFFF',            // White text
-            fontSize: '16px',            // Font size
-            padding: '12px 16px',        // Padding for smaller screens
-          },
-        },
-        style: {
-          fontSize: '16px',
-          maxWidth: '100%',             // Make max-width responsive
-          padding: '16px 24px',
-          backgroundColor: '#F9FAFB',   // Light gray background
-          color: '#1F2937',             // Dark gray text
-          boxShadow: '0 4px 6px rgba(0,0,0,0.1)', // Add some shadow for better visibility
-          borderRadius: '4px',          // Rounded corners
-          margin: '8px',                // Margin for small screens
-        },
-      }}
-    />
+          success: { iconTheme: { primary: '#10b981', secondary: '#fdfaf4' } },
+          error: { iconTheme: { primary: '#ef4444', secondary: '#fdfaf4' } },
+        }}
+      />
     </>
   )
 }
 
 export default App
 
-      

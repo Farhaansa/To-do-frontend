@@ -1,88 +1,90 @@
 import { useState } from "react";
-import Form from "../../ui/Form";
-import FormRowVertical from "../../ui/FormRowVertical";
-import Input from "../../ui/Input";
-import FormButton from "../../ui/FormButton";
 import { Link, useNavigate } from "react-router-dom";
-import axios from 'axios';
+import axios from "axios";
 import toast from "react-hot-toast";
 const apiUrl = import.meta.env.VITE_API;
 
-export default function SignUpForm(){
-    const navigate = useNavigate();
+export default function SignUpForm() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      // Backend expects: { email, firstName, lastName, password }
+      // Returns: { token }
+      const { data } = await axios.post(`${apiUrl}/api/signup`, {
+        email, firstName, lastName, password,
+      });
+      if (data?.token) {
+        localStorage.setItem('token', data.token);
+        toast.success("Account created! Welcome 📓");
+        navigate("/");
+      } else {
+        toast.error("Signup failed — no token received.");
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Signup failed. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
-    return <Form>
-        <FormRowVertical label="Email address">
-        <Input
-          type="email"
-          id="email"
-          // This makes this form better for password managers
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </FormRowVertical>
-      <FormRowVertical label="First Name">
-        <Input
-          type="text"
-          id="firstName"
-          // This makes this form better for password managers
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-        />
-      </FormRowVertical>
-      <FormRowVertical label="Last Name">
-        <Input
-          type="text"
-          id="lastName"
-          // This makes this form better for password managers
-          value={lastName}
-          onChange={(e) => setLastName(e.target.value)}
-        />
-      </FormRowVertical>
-      <FormRowVertical label="Password">
-        <Input
-          type="password"
-          id="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </FormRowVertical>
-      <div className="flex justify-center items-center">
-      <FormButton onClick={async function(e) {
-            e.preventDefault();  
-            try {
-                const response = await axios.post(`${apiUrl}/api/signup`, {
-                    email,
-                    firstName,
-                    lastName,
-                    password
-                });
-                if (response.data && response.data.token) {
-                    localStorage.setItem('token', response.data.token);
-                    toast.success("Successfully Signed up!")
-                    navigate("/");
-                } else {
-                    toast.error("Token not found in response:", response.data);
-                }
-            } catch (error) {
-                toast.error(error.response?.data?.message);
-            }
-        }}
- size="login">Sign up</FormButton>
+  const Field = ({ label, type = "text", value, onChange, placeholder, autoComplete }) => (
+    <div className="space-y-0.5">
+      <label className="font-hand text-base font-semibold text-inkFaint">{label}</label>
+      <input
+        type={type}
+        required
+        autoComplete={autoComplete}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        className="auth-input"
+      />
+    </div>
+  );
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Title */}
+      <div>
+        <h2 className="font-hand text-3xl font-bold text-ink">Create Account</h2>
+        <div className="mt-1.5 h-0.5 w-20 rounded-full" style={{ background: 'var(--margin)' }} />
       </div>
-      <div className="text-center md:text-left mt-4">
-          <span className="text-center block mb-2">or</span>
-          <span className="text-center block">
-              Already have an account?{' '}
-              <Link className="underline text-blue-400" to='/login'>Login</Link>
+
+      <Field label="Email address" type="email" value={email} onChange={e => setEmail(e.target.value)}
+        placeholder="your@email.com" autoComplete="email" />
+
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="First name" value={firstName} onChange={e => setFirstName(e.target.value)}
+          placeholder="John" autoComplete="given-name" />
+        <Field label="Last name" value={lastName} onChange={e => setLastName(e.target.value)}
+          placeholder="Doe" autoComplete="family-name" />
+      </div>
+
+      <Field label="Password" type="password" value={password} onChange={e => setPassword(e.target.value)}
+        placeholder="••••••••" autoComplete="new-password" />
+
+      <button type="submit" disabled={loading} className="btn-accent w-full py-3 rounded-xl text-base">
+        {loading
+          ? <span className="flex items-center justify-center gap-2">
+            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            Creating account…
           </span>
-      </div>
-    </Form>
+          : 'Sign Up →'
+        }
+      </button>
+
+      <p className="font-hand text-lg text-center text-inkFaint">
+        Already have an account?{' '}
+        <Link to="/login" className="text-accent font-bold hover:underline">Login</Link>
+      </p>
+    </form>
+  );
 }

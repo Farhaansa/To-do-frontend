@@ -1,17 +1,420 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.gradient-text {
-    background: linear-gradient(to right, #7F00FF, #1E90FF); /* Purple to Dark Blue */
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+/* ─── Base ────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  --ink: #1C1917;
+  --ink-faint: #78716C;
+  --paper: #FEFCE8;
+  --line: #CBD5E1;
+  --margin: #FB923C;
+  --accent: #7C3AED;
+  --highlight: #FDE68A;
+  --cover-a: #92400E;
+  --cover-b: #78350F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background: #1a0f06;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #92400E88;
+  border-radius: 99px;
+}
+
+/* ─── Desk background ────────────────────────────── */
+.desk-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(146, 64, 14, 0.18) 0%, transparent 70%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 60px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 60px),
+    linear-gradient(160deg, #2c1810 0%, #1a0f06 100%);
+}
+
+/* ─── Glass UI ───────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.glass-dark {
+  background: rgba(15, 7, 2, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Notebook Paper ────────────────────────────── */
+.nb-paper {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(to bottom,
+      transparent,
+      transparent 31px,
+      var(--line) 31px,
+      var(--line) 32px);
+  background-size: 100% 32px;
+  line-height: 32px;
+  position: relative;
+}
+
+.nb-paper::before {
+  content: '';
+  position: absolute;
+  left: 72px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--margin) 40px, var(--margin) calc(100% - 40px), transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* ─── Notebook Cover ────────────────────────────── */
+.nb-cover {
+  background: linear-gradient(155deg, #b45309 0%, #92400E 35%, #78350F 70%, #5C2808 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.nb-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.12) 0%, transparent 40%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 2px, transparent 2px, transparent 8px);
+}
+
+.nb-cover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.35), transparent);
+  border-radius: inherit;
+}
+
+/* ─── Spiral Rings ──────────────────────────────── */
+.nb-rings {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 16px;
+  height: 28px;
+  background: linear-gradient(to bottom, #6b3d10, #4a2808);
+  border-top: 1px solid rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 2;
+}
+
+.nb-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #666 0%, #222 60%, #444 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  border: 1.5px solid #111;
+  flex-shrink: 0;
+}
+
+/* ─── Notebook Open Animation ──────────────────── */
+.nb-open {
+  animation: pageOpen 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: top center;
+  opacity: 0;
+}
+
+@keyframes pageOpen {
+  0% {
+    transform: perspective(1200px) rotateX(-28deg) scale(0.94);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
 
-  .gradient-bg {
-    background: linear-gradient(to right, #7F00FF, #1E90FF); /* Purple to Dark Blue */
+  60% {
+    transform: perspective(1200px) rotateX(3deg) scale(1.01);
+    opacity: 1;
   }
 
+  100% {
+    transform: perspective(1200px) rotateX(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 30px 80px -10px rgba(0, 0, 0, 0.6), 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+}
 
-  
-  
+/* ─── Todo line write-in ────────────────────────── */
+@keyframes lineWriteIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.line-write-in {
+  animation: lineWriteIn 0.28s ease forwards;
+  opacity: 0;
+}
+
+/* ─── Slide down (add form) ─────────────────────── */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+    max-height: 0;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 200px;
+  }
+}
+
+.slide-down {
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+}
+
+/* ─── Ink cursor ────────────────────────────────── */
+.ink-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent);
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: blink 0.9s step-start infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ─── Search highlight ──────────────────────────── */
+mark.nb-mark {
+  background: var(--highlight);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 0 1px;
+  font-style: inherit;
+  animation: highlightPop 0.4s ease forwards;
+}
+
+@keyframes highlightPop {
+  0% {
+    background: #FBBF24;
+  }
+
+  100% {
+    background: var(--highlight);
+  }
+}
+
+/* ─── Custom ink checkbox ───────────────────────── */
+.ink-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #9CA3AF;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ink-check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ink-check:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 7px;
+  height: 11px;
+  border: 2.5px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(42deg);
+}
+
+.ink-check:hover {
+  border-color: var(--accent);
+}
+
+/* ─── Bare input reset ──────────────────────────── */
+.nb-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-family: 'Caveat', cursive;
+}
+
+/* ─── Auth input underline ──────────────────────── */
+.auth-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  outline: none;
+  width: 100%;
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  color: var(--ink);
+  padding: 4px 0;
+  transition: border-color 0.2s;
+}
+
+.auth-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.auth-input:focus {
+  border-bottom-color: var(--margin);
+}
+
+/* ─── Gradient CTA ──────────────────────────────── */
+.btn-accent {
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.btn-accent:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+}
+
+.btn-accent:active {
+  transform: scale(0.98);
+}
+
+.btn-accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-danger {
+  background: #EF4444;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-danger:hover {
+  background: #DC2626;
+  transform: scale(1.02);
+}
+
+/* ─── Fade-up ──────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.45s ease forwards;
+}
+
+/* ─── Delete slide ─────────────────────────────── */
+.delete-btn {
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.todo-row:hover .delete-btn {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ─── Search open animation ─────────────────────── */
+.search-active-label {
+  animation: fadeUp 0.25s ease forwards;
+}
+
+/* ─── Opt-out: hide margin line (auth pages) ─────── */
+.nb-paper-no-margin::before {
+  display: none;
+}
+
+/* ─── Mobile adjustments ─────────────────────────── */
+@media (max-width: 640px) {
+  .nb-paper::before {
+    left: 48px;
+  }
+
+  .nb-ring {
+    width: 14px;
+    height: 14px;
+  }
+}
